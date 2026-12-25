@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Minha Página</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --accent: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    form {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.65rem 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    #mensagem {
+      margin-top: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>MeuSite</strong>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="sobre">
+      <h1>Olá, mundo!</h1>
+      <p>Esta é uma página base pronta para testar no navegador ou editar no VS Code.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>HTML</h2>
+        <p>Define a estrutura e o conteúdo semântico da página.</p>
+      </div>
+      <div class="card">
+        <h2>CSS</h2>
+        <p>Controla cores, espaçamento, grelhas e responsividade.</p>
+      </div>
+      <div class="card">
+        <h2>JavaScript</h2>
+        <p>Adiciona interatividade e reage a ações do utilizador.</p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <form id="form-boas-vindas">
+        <input type="text" id="nome" placeholder="Escreve o teu nome" required>
+        <button type="submit">Saudar</button>
+      </form>
+      <p id="mensagem" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('form-boas-vindas');
+    const inputNome = document.getElementById('nome');
+    const mensagem = document.getElementById('mensagem');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      mensagem.textContent = `Bem-vindo(a), ${inputNome.value.trim()}!`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
